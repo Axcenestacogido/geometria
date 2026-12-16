@@ -52,14 +52,20 @@ services:
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    mem_limit: 64m
+    # 64 MB se quedaba corto: Node solo ya usa ~50 MB, y una pieza grande (hasta 25 MB por
+    # petición) se lee entera en memoria. Con 192 MB y el montón de Node topado en 128 MB
+    # hay margen sin que lo mate el sistema.
+    mem_limit: 192m
     cpus: 0.5
     pids_limit: 64
     environment:
       MAX_TOTAL: "2147483648"
       TRASH_DAYS: "30"
+      NODE_OPTIONS: "--max-old-space-size=128"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/api/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      # wget (de la imagen) y no «node -e»: cada comprobación arrancaba un segundo Node de
+      # ~40 MB dentro del mismo tope de memoria cada 30 s
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/api/salud"]
       interval: 30s
       timeout: 5s
       retries: 3

@@ -174,5 +174,5 @@ segundo no pisa al primero: lo suyo se guarda como «… (copia de este equipo)�
   arrancar. Ese permiso va solo en la respuesta del *worker*, no en la página.
 - `geometria-datos` no tiene puertos ni internet: está solo en una red interna de Docker con
   Caddy, que le pasa `/api/`. Usuario 1000, disco de solo lectura salvo `datos/`, sin
-  capacidades, 64 MB y media CPU. Nombres de pieza y archivo solo con letras, números, `-` y
+  capacidades, 192 MB y media CPU. Nombres de pieza y archivo solo con letras, números, `-` y
   `_`; 25 MB por petición y 2 GB en total.
